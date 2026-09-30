@@ -142,7 +142,7 @@ async function handleApplication(request, env) {
     'Years in games': a.years_games,
     'Best artwork': a.best_artwork,
     'Logo and lettering evidence': ({ 'Yes, and my portfolio shows it': 'Yes', 'Yes, but it is not in my portfolio': 'Weak', 'No': 'No' })[a.logo],
-    'AI use': a.ai === 'No, never' ? 'Confirmed none' : 'Uses',
+    'AI use': a.ai,
     fld9q45fgkQVub945: a.pay, // Recent pay (by field ID so renaming the field never breaks the form)
     'Availability': a.availability,
   };
