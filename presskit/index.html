@@ -390,7 +390,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
         <li><a href="#contact"><i class="diya" aria-hidden="true"></i><span>Contact</span></a></li>
       </ul>
     </nav>
-    <a class="btn btn--chalk" href="#keyart" data-zip="all">Download everything</a>
+    <a class="btn btn--chalk" href="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_presskit_all.zip" download>Download everything</a>
   </div>
 </header>
 
@@ -414,7 +414,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
       <h1 class="vh">Ten Moves Ahead press kit</h1>
       <p class="pitch"><span>Classical</span> <span>Tactical RPG</span> <span>Meets Mythic</span> <span>Ancient India</span></p>
       <div class="actions">
-        <a class="btn btn--chalk" href="#keyart" data-zip="all">Download everything <span class="size" data-file="assets/zips/tenmovesahead_presskit_all.zip">89.6 MB</span></a>
+        <a class="btn btn--chalk" href="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_presskit_all.zip" download>Download everything <span class="size" data-file="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_presskit_all.zip">89.0 MB</span></a>
         <a class="btn btn--line" href="#trailer">Watch the trailer</a>
         <a class="btn btn--line" href="#contact">Contact press</a>
       </div>
@@ -507,7 +507,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   <div class="wrap">
     <div class="sec__head">
       <h2>Key art</h2>
-      <a class="btn btn--line" href="#keyart" data-zip="keyart">Download key art <span class="size" data-file="assets/zips/tenmovesahead_keyart.zip">56.7 MB</span></a>
+      <a class="btn btn--line" href="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_keyart.zip" download>Download key art <span class="size" data-file="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_keyart.zip">56.7 MB</span></a>
     </div>
     <div class="stack">
       <figure class="slot">
@@ -571,7 +571,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   <div class="wrap">
     <div class="sec__head">
       <h2>Screenshots</h2>
-      <a class="btn btn--line" href="#screenshots" data-zip="screenshots">Download screenshots <span class="size" data-file="assets/zips/tenmovesahead_screenshots.zip">963 KB</span></a>
+      <a class="btn btn--line" href="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_screenshots.zip" download>Download screenshots <span class="size" data-file="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_screenshots.zip">700 KB</span></a>
     </div>
     <div class="shots">
       <div class="shots__row shots__row--lead">
@@ -644,7 +644,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   <div class="wrap">
     <div class="sec__head">
       <h2>Clips</h2>
-      <a class="btn btn--line" href="#clips" data-zip="clips">Download clips <span class="size" data-file="assets/zips/tenmovesahead_clips.zip">31.2 MB</span></a>
+      <a class="btn btn--line" href="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_clips.zip" download>Download clips <span class="size" data-file="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_clips.zip">31.0 MB</span></a>
     </div>
     <div class="clips">
       <figure class="slot">
@@ -683,7 +683,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   <div class="wrap">
     <div class="sec__head">
       <h2>Logos</h2>
-      <a class="btn btn--line" href="#logos" data-zip="logos">Download logos <span class="size" data-file="assets/zips/tenmovesahead_logos.zip">810 KB</span></a>
+      <a class="btn btn--line" href="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_logos.zip" download>Download logos <span class="size" data-file="https://media.rivenza.in/ten-moves-ahead/tenmovesahead_logos.zip">650 KB</span></a>
     </div>
     <div class="stack">
       <div class="marks">
@@ -959,94 +959,9 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   }
   count();
 
-  /* 7. Bundle buttons. The host holds no file over 25 MiB and three of the five zips are larger, so a bundle button packs its
-     zip in the visitor's browser from the very files the single buttons download: every download in its section, or in all
-     four sections for "Download everything". Files are stored as they are, without compression. */
-  var ZIPS = {"all": ["keyart", "screenshots", "clips", "logos"], "name": {"keyart": "tenmovesahead_keyart.zip", "screenshots": "tenmovesahead_screenshots.zip", "clips": "tenmovesahead_clips.zip", "logos": "tenmovesahead_logos.zip", "all": "tenmovesahead_presskit_all.zip"}};
-  var CRC = (function () {
-    var t = [], n, c, k;
-    for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) { c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; } t[n] = c >>> 0; }
-    return t;
-  })();
-  function crc32(bytes) {
-    var c = 0xFFFFFFFF, i;
-    for (i = 0; i < bytes.length; i++) { c = CRC[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); }
-    return (c ^ 0xFFFFFFFF) >>> 0;
-  }
-  function zipOf(files) {
-    var parts = [], central = [], offset = 0, enc = new TextEncoder(), now = new Date();
-    var time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
-    var date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
-    files.forEach(function (f) {
-      var name = enc.encode(f.name), crc = crc32(f.bytes), n = f.bytes.length;
-      var head = new DataView(new ArrayBuffer(30));
-      head.setUint32(0, 0x04034b50, true); head.setUint16(4, 20, true); head.setUint16(6, 0x0800, true);
-      head.setUint16(10, time, true); head.setUint16(12, date, true);
-      head.setUint32(14, crc, true); head.setUint32(18, n, true); head.setUint32(22, n, true);
-      head.setUint16(26, name.length, true);
-      parts.push(head.buffer, name, f.bytes);
-      var dir = new DataView(new ArrayBuffer(46));
-      dir.setUint32(0, 0x02014b50, true); dir.setUint16(4, 20, true); dir.setUint16(6, 20, true); dir.setUint16(8, 0x0800, true);
-      dir.setUint16(12, time, true); dir.setUint16(14, date, true);
-      dir.setUint32(16, crc, true); dir.setUint32(20, n, true); dir.setUint32(24, n, true);
-      dir.setUint16(28, name.length, true); dir.setUint32(42, offset, true);
-      central.push(dir.buffer, name);
-      offset += 30 + name.length + n;
-    });
-    var dirSize = central.reduce(function (sum, p) { return sum + p.byteLength; }, 0);
-    var end = new DataView(new ArrayBuffer(22));
-    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
-    end.setUint32(12, dirSize, true); end.setUint32(16, offset, true);
-    return new Blob(parts.concat(central, [end.buffer]), { type: "application/zip" });
-  }
-  function filesOf(key) {
-    var seen = {}, list = [];
-    (key === "all" ? ZIPS.all : [key]).forEach(function (id) {
-      Array.prototype.forEach.call(doc.querySelectorAll("#" + id + ' a[download][href^="assets/"]'), function (a) {
-        var file = a.getAttribute("href");
-        if (!seen[file]) { seen[file] = true; list.push(file); }
-      });
-    });
-    return list;
-  }
-  function say(a, text, ms) {
-    if (a.keep === undefined) { a.keep = a.innerHTML; a.style.minWidth = a.offsetWidth + "px"; a.style.justifyContent = "center"; }
-    a.textContent = text;
-    window.clearTimeout(a.timer);
-    if (ms) { a.timer = window.setTimeout(function () { rest(a); }, ms); }
-  }
-  function rest(a) {
-    window.clearTimeout(a.timer);
-    if (a.keep !== undefined) { a.innerHTML = a.keep; a.keep = undefined; a.style.minWidth = ""; a.style.justifyContent = ""; }
-    a.removeAttribute("aria-busy"); a.busy = false;
-  }
-  doc.addEventListener("click", function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest("a[data-zip]") : null;
-    if (!a) { return; }
-    ev.preventDefault();
-    if (a.busy) { return; }
-    var key = a.getAttribute("data-zip"), files = filesOf(key), got = [];
-    if (window.location.protocol === "file:" || typeof window.fetch !== "function") { say(a, "Works on the live page", 3200); return; }
-    a.busy = true; a.setAttribute("aria-busy", "true");
-    function next(i) {
-      if (i === files.length) { return Promise.resolve(); }
-      say(a, "Packing " + (i + 1) + " of " + files.length, 0);
-      return window.fetch(files[i]).then(function (res) {
-        if (!res.ok) { throw new Error(files[i] + " " + res.status); }
-        return res.arrayBuffer();
-      }).then(function (buf) {
-        got.push({ name: files[i].replace(/^assets\//, ""), bytes: new Uint8Array(buf) });
-        return next(i + 1);
-      });
-    }
-    next(0).then(function () {
-      var link = doc.createElement("a"), url = window.URL.createObjectURL(zipOf(got));
-      link.href = url; link.download = ZIPS.name[key]; link.style.display = "none";
-      doc.body.appendChild(link); link.click(); doc.body.removeChild(link);
-      window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 60000);
-      rest(a);
-    }, function () { a.busy = false; a.removeAttribute("aria-busy"); say(a, "Failed, try again", 3200); });
-  });
+  /* 7. Bundle buttons are plain links too. Each one downloads a ready-made zip from media.rivenza.in (Cloudflare R2), which
+     holds the files that are over the website's 25 MiB limit. When a file in a section changes, build that section's zip and
+     the "everything" zip again and upload them, or the bundles will carry the old file. */
 
   /* 8. Trailer. The frame shows a still until the visitor presses play; then the YouTube player takes the still's place and
      plays in the same frame. Nothing is loaded from YouTube before that press. Without this script, with Ctrl or Shift held,
