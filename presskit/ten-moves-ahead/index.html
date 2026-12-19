@@ -291,7 +291,9 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
 
 /* Wider and narrower screens */
 @media (min-width: 1800px) { :root { --t: 16px; --lamp: 48px; } .facts dl { --s: 12px; } }
-@media (min-width: 1241px) and (max-height: 800px) { .hero { --art: 7.25; } }   /* short windows: the buttons stay in the first view */
+@media (min-width: 1241px) and (max-height: 830px), (min-width: 1241px) and (min-aspect-ratio: 19/10) and (max-height: 1100px) { .hero { --art: 7.25; } }   /* short or wide windows: the tagline stays in the first view under the Rivenza bar and the tabs */
+@media (min-width: 1241px) and (max-height: 680px), (min-width: 1241px) and (min-aspect-ratio: 2/1) and (max-height: 1100px) { .hero { --art: 7.1; } }
+@media (min-width: 1241px) { .pitch { font-size: min(5.85cqw, 6rem, 11.5svh); } }   /* on short windows the tagline eases down a little instead of being cut */
 @media (min-width: 1241px) and (max-width: 1420px) {
   .hero__lock { grid-template-columns: calc(var(--sq) * 9) minmax(0, 1fr); column-gap: 0; }
   .actions { gap: .5rem; } .actions .btn { padding-inline: .75rem; font-size: 1rem; }
@@ -369,10 +371,41 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   .btn--dl { min-height: 2.75rem; }
   [data-draft] .draftbar { font-size: 1.0625rem; }
 }
+
+/* The Rivenza bar: the studio's frame above the kit's own tabs, linking back to the rest of rivenza.in */
+.studiobar { background: var(--weave) var(--plum); color: var(--white); border-bottom: 2px solid var(--night); }
+.studiobar__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 40px; margin-inline: 5vw; }
+.studiobar__logo { display: block; flex: none; }
+.studiobar__logo img { display: block; height: 32px; width: auto; }
+.studiobar__nav { display: flex; gap: 1.6rem; font: 600 .9375rem/1 var(--body); white-space: nowrap; }
+.studiobar__nav a { position: relative; display: block; padding: 12px 0; color: #ecdcf2; text-decoration: none; }
+.studiobar__nav a:hover { color: var(--yellow); }
+.studiobar__nav a[aria-current="page"] { color: var(--yellow); }
+.studiobar__nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 6px; background: var(--stitch-yellow) 0 0 / 6px 6px repeat-x; }
+@media (max-width: 600px) { .studiobar__nav { gap: 1rem; } .studiobar__home { display: none !important; } }
+.studiobar a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.foot__row img { display: block; height: 38px; width: auto; }
+.foot__nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; font-weight: 600; }
+.foot__nav a { color: var(--white); text-decoration: none; }
+.foot__nav a:hover { color: var(--yellow); text-decoration: underline; }
+.studio__more { margin-top: 1.5rem; }
 </style>
 </head>
 <body>
 <a class="skip" href="#facts">Skip to the fact sheet</a>
+
+<div class="studiobar">
+  <div class="studiobar__in">
+    <a class="studiobar__logo" href="/" aria-label="Rivenza home"><img src="/assets/rivenza/rivenza-logo-on-dark.svg" alt="Rivenza" width="122" height="30"></a>
+    <nav class="studiobar__nav" aria-label="Rivenza">
+      <a class="studiobar__home" href="/">Home</a>
+      <a href="/presskit/ten-moves-ahead/" aria-current="page">Press kit</a>
+      <a href="/#hiring">Work with us</a>
+      <a href="/#dispatch">Contact</a>
+    </nav>
+  </div>
+</div>
 
 <header class="rail">
   <div class="rail__in">
@@ -425,7 +458,7 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
       <h2>Fact sheet</h2>
       <dl>
         <div><dt>Game</dt><dd>Ten Moves Ahead</dd></div>
-        <div><dt>Developer</dt><dd>Rivenza <small>Delhi NCR, India</small></dd></div>
+        <div><dt>Developer</dt><dd><a href="/">Rivenza</a> <small>Delhi NCR, India</small></dd></div>
         <div><dt>Genre</dt><dd>Turn-Based Tactical RPG</dd></div>
         <div><dt>Platforms</dt><dd>Steam</dd></div>
         <div><dt>Release</dt><dd>To Be Announced</dd></div>
@@ -765,7 +798,10 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
   <div class="wrap">
     <div class="sec__head"><h2>Studio</h2></div>
     <div class="studio">
-      <p class="lead">Rivenza is an independent game studio in Delhi NCR, India, founded in 2026. Ten Moves Ahead is its first game, made by a small team that grew up on the handheld tactical RPGs of the early 2000s and wanted to build one in a world of its own.</p>
+      <div class="studio__text">
+        <p class="lead">Rivenza is an independent game studio in Delhi NCR, India, founded in 2026. Ten Moves Ahead is its first game, made by a small team that grew up on the handheld tactical RPGs of the early 2000s and wanted to build one in a world of its own.</p>
+        <p class="studio__more"><a href="/">More about Rivenza at rivenza.in</a></p>
+      </div>
       <div class="studio__credits">
       <h3 class="sub">Credits</h3>
       <dl class="credits">
@@ -793,6 +829,10 @@ html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
 
 <footer class="foot dye-plum">
   <div class="wrap">
+    <div class="foot__row">
+      <a href="/" aria-label="Rivenza home"><img src="/assets/rivenza/rivenza-logo-on-dark.svg" alt="Rivenza" width="122" height="30"></a>
+      <nav class="foot__nav" aria-label="Rivenza"><a href="/">Home</a><a href="/#hiring">Work with us</a><a href="/#dispatch">Contact</a></nav>
+    </div>
     <p>© 2026 Rivenza Technologies Private Limited. Set in Jaini and Mukta by Ek Type and Jersey 10 by the Soft Type Project, all under the SIL Open Font License.</p>
   </div>
 </footer>
