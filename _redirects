@@ -1,0 +1,5 @@
+/presskit /presskit/ten-moves-ahead/ 302
+/presskit/ /presskit/ten-moves-ahead/ 302
+/presskit/index.html /presskit/ten-moves-ahead/ 302
+/presskit/og-card.jpg /presskit/ten-moves-ahead/og-card.jpg 301
+/presskit/assets/* /presskit/ten-moves-ahead/assets/:splat 301
