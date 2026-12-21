@@ -1,0 +1,111 @@
+/* Rivenza site: the Ten Moves Ahead press kit's own base styles and components, shared by rivenza.in's pages.
+   Same box model, board, stitch and phone sizes as the press kit, so a page here and the kit measure alike. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: clamp(100%, calc(50% + .555vw), 137.5%); scroll-behavior: smooth; scroll-padding-top: calc(var(--sq) + 1rem); -webkit-text-size-adjust: 100%; color-scheme: light; scrollbar-color: var(--yellow) var(--night); }
+body { margin: 0; background: var(--plum); color: var(--white); font-family: var(--body); font-size: 1.1875rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+main { container-type: inline-size; }
+/* The board grows with the window until the type stops growing (the root size tops out at 22px, about 2520px wide).
+   Past that point the square stops growing too and the twenty squares sit centred, so on a very wide screen or a
+   zoomed-out window the pictures, tabs, squares and words keep the same proportions as one another.
+   --off is the cloth left over on each side of the board: 0 until then. */
+main > * { --sq: min(5cqw, 5.7rem); --edge: max(5cqw, 50cqw - 51.3rem); --off: max(0px, 50cqw - 57rem); }
+.rv-bar__in { margin-inline: max(5vw, 50% - 51.3rem); }   /* the bar and the footer stand on the board's edge too */
+.rv-foot__in { margin-inline: max(var(--edge, 5vw), 50% - 51.3rem); }
+::selection { background: var(--plum); color: var(--yellow); }
+img { max-width: 100%; display: block; }
+dl, dt, dd, figure { margin: 0; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { background: var(--hover); color: var(--plum); text-decoration-color: transparent; }
+:focus-visible { outline: 3px solid var(--on, var(--white)); outline-offset: 3px; }
+p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; }
+.dye-yellow { --ground: var(--yellow); --on: var(--plum); --soft: #4d2440; --line: rgb(55 26 63 / .38); --stitch: var(--stitch-plum); --frame: var(--frame-plum); --solid: var(--plum); --solid-on: var(--white); --hover: var(--white); }
+.dye-green { --ground: var(--green); --on: var(--white); --soft: #e4f2d8; --line: rgb(228 242 216 / .4); --stitch: var(--stitch-yellow); --frame: var(--frame-yellow); --solid: var(--white); --solid-on: var(--plum); --hover: var(--yellow); }
+.dye-crimson { --ground: var(--crimson); --on: var(--white); --soft: #ffe0da; --line: rgb(255 224 218 / .4); --stitch: var(--stitch-yellow); --frame: var(--frame-yellow); --solid: var(--white); --solid-on: var(--plum); --hover: var(--yellow); }
+.dye-plum { --ground: var(--plum); --on: var(--white); --soft: #ecdcf2; --line: rgb(236 220 242 / .34); --stitch: var(--stitch-yellow); --frame: var(--frame-yellow); --solid: var(--white); --solid-on: var(--plum); --hover: var(--yellow); }
+.dye-yellow, .dye-green, .dye-crimson, .dye-plum { background: var(--weave) var(--ground); color: var(--on); }
+.dye-plum ::selection, .dye-green ::selection, .dye-crimson ::selection { background: var(--yellow); color: var(--plum); }
+.keep { white-space: nowrap; }   /* a phrase that must not break across lines, as in the press kit */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--white); color: var(--plum); padding: .75rem 1rem; z-index: 50; }
+.skip:focus { left: .5rem; top: .5rem; }
+.wrap { margin-inline: var(--edge); }
+.btn { display: inline-flex; align-items: center; gap: .625rem; min-height: 3.25rem; padding: .5rem 1.125rem; border: 2px solid transparent; font: 600 1.0625rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.btn--chalk, .actions .btn[data-pending] + .btn { background: var(--solid); border-color: var(--solid); color: var(--solid-on); }
+.btn--line { border-color: currentColor; }
+.btn:hover, .actions .btn[data-pending] + .btn:hover { background: var(--hover); border-color: var(--plum); color: var(--plum); }
+/* A link that leaves for another site in a new tab carries a small pixel arrow; its hidden text says so to screen readers. */
+.btn--out::after { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1H2zM5 1h2v1H5zM4 2h1v1H4zM6 2h1v1H6zM3 3h1v1H3zM6 3h1v1H6zM2 4h1v1H2zM6 4h1v1H6zM1 5h1v1H1zM0 6h1v1H0z'/%3E%3C/svg%3E") center / 14px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h5v1H2zM5 1h2v1H5zM4 2h1v1H4zM6 2h1v1H6zM3 3h1v1H3zM6 3h1v1H6zM2 4h1v1H2zM6 4h1v1H6zM1 5h1v1H1zM0 6h1v1H0z'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.textbtn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .25rem 1rem; border: 2px solid currentColor; background: none; color: inherit; font: 600 1.0625rem/1.2 var(--body); cursor: pointer; }
+.textbtn[data-copy] { justify-content: center; min-width: 12.375rem; }   /* the width of the longer label, so "Copied" does not shrink the button */
+.textbtn:hover { background: var(--hover); border-color: var(--hover); color: var(--plum); }
+.mat { position: relative; isolation: isolate; display: block; aspect-ratio: var(--ratio, 16 / 9); overflow: hidden; background-color: var(--night); color: var(--white); text-decoration: none; }
+.mat > img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+a.mat:hover { background-color: var(--night); color: var(--white); }
+a.mat:hover::after, a.mat:focus-visible::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 16px solid; border-image: var(--frame-tape) 16 / 16px round; }
+.mat--logo { background-color: #170a1c; }
+.mat--logo > img { object-fit: contain; padding: 9%; }
+.mat > iframe { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; }
+.play { position: absolute; z-index: 2; inset: 0; margin: auto; width: fit-content; height: fit-content; white-space: nowrap; display: inline-flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .5rem 1.25rem; background: var(--yellow); color: var(--plum); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; }
+.play::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1v1h1v1h1v1H5v1H4v1H3v1H1z'/%3E%3C/svg%3E") center / 14px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1v1h1v1h1v1H5v1H4v1H3v1H1z'/%3E%3C/svg%3E") center / 14px no-repeat; }
+a.mat:hover .play { background: var(--white); }
+.sec { position: relative; display: flow-root; padding-bottom: calc(var(--sq) * 2.1); --tab: 5; }
+.sec::after { content: ""; position: absolute; top: 0; right: 0; left: calc(var(--off, 0px) + var(--tab) * var(--sq)); height: var(--t); background: var(--stitch) 0 0 / var(--t) var(--t) repeat-x; }
+.sec__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; margin: calc(var(--sq) * -.62) 0 2.5rem; }
+.sec__head::before { content: ""; position: absolute; top: calc(var(--sq) * -1); left: 0; width: calc(var(--off, 0px) + var(--tab) * var(--sq) + var(--t)); height: calc(var(--sq) + var(--t)); background: var(--weave) var(--ground); border: solid transparent; border-width: var(--t) var(--t) 0 0; border-image: var(--frame) 12 12 0 0 / var(--t) var(--t) 0 0 round; }
+.sec__head h2 { position: relative; font-size: min(calc(var(--sq) * 1.222), 6rem); }
+.sub { font-size: 2.25rem; margin: 0 0 .625rem; }
+.lead { font-size: 1.625rem; line-height: 1.5; margin: 0; text-wrap: balance; max-width: 46ch; }
+.reach { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.25rem calc(var(--sq) * .75); padding: 1rem 0 calc(var(--sq) * 1.5); }
+.mail { font: 400 min(6rem, 12.4cqw)/1.1 var(--display); text-decoration-thickness: 4px; text-underline-offset: .14em; }
+.reach p { margin: 0; max-width: 34ch; }
+/* The course: squares two board squares wide, so ten fill the width as in the press kit. It is a border, so it runs
+   edge to edge: when the board stops growing, more squares come into view, centred, instead of the ten growing.
+   The page holds 36; the middle ten (14 to 23) are the ones a normal window shows, crimson at both ends. */
+.course { display: grid; grid-template-columns: repeat(36, min(10cqw, 11.4rem)); justify-content: center; overflow: hidden; padding-top: calc(var(--t) / 2); }
+.course i { aspect-ratio: 1; }
+.path i, .course i { position: relative; background: var(--weave) var(--plum); }
+.path i:nth-child(3n+1), .course i:nth-child(3n+2) { background: var(--flower) center / 62% no-repeat, var(--weave) var(--crimson); }
+.path i:nth-child(3n+2), .course i:nth-child(3n) { background: var(--weave) var(--green); }
+.path i::after, .course i::after { content: ""; position: absolute; inset: calc(var(--t) / -2); border: var(--t) solid; border-image: var(--frame-yellow) 12 / var(--t) round; }
+/* The course closes the last section, as in the press kit; its squares' yellow frames are then the footer's top edge. */
+.sec:has(> .course:last-child) { padding-bottom: 0; }
+main:has(> .sec:last-child > .course:last-child) + .rv-foot { padding-top: 2.25rem; }
+main:has(> .sec:last-child > .course:last-child) + .rv-foot::before { content: none; }
+
+/* Enlarged view, as in the press kit: the picture large over a night backdrop with a margin around it and the white X in
+   the top margin; here the picture keeps its caption beneath it. The script on the page sizes the picture to fit. */
+html.has-lightbox { overflow: hidden; }
+html.has-lightbox body { padding-right: var(--scrollbar, 0px); }
+.lightbox { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; overflow: hidden; padding: clamp(72px, 8vh, 88px) clamp(14px, 4.5vw, 72px); background: transparent; color: var(--white); place-items: center; }
+.lightbox[open] { display: grid; }
+.lightbox::backdrop { background: rgb(36 16 43 / .95); }
+.lightbox__fig { margin: 0; }
+.lightbox__img { display: block; background: var(--night); image-rendering: pixelated; }
+.lightbox__cap { padding-top: .625rem; font: 400 1.25rem/1.3 var(--data); color: #ecdcf2; }
+.lightbox__close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: var(--white); color: var(--plum); cursor: pointer; }
+.lightbox__close:hover { background: var(--yellow); }
+.lightbox__close:focus-visible { outline-color: var(--yellow); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] .lightbox__fig { animation: lift .28s var(--ease); }
+  @keyframes lift { from { opacity: 0; transform: scale(.97); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Narrower screens: the press kit's own steps (seven squares across from 980px, eight on a phone, a lighter stitch) */
+@media (max-width: 980px) {
+  :root { --sq: 7vw; }
+  .sec { --sq: 7cqw; }
+  .sub { font-size: 2rem; }
+}
+@media (max-width: 700px) {
+  :root { --sq: 12.5vw; --edge: 6.25vw; --t: 8px; }
+  main > *, .sec { --sq: 12.5cqw; --edge: 6.25cqw; }
+  body { font-size: 1.0625rem; }
+  .sec__head { flex-direction: column; margin-bottom: 1.75rem; }
+  .lead { font-size: 1.3125rem; }
+  .play { min-height: 2.75rem; }
+}

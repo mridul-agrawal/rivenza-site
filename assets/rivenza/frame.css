@@ -1,0 +1,54 @@
+/* Rivenza frame: the bar at the top and the footer at the bottom of every page of rivenza.in.
+   Scoped to .rv-* classes, so it can sit on any page without changing that page's own styles. */
+:root {
+  --yellow: #f7b51e; --green: #0b5540; --crimson: #a51236; --plum: #371a3f; --white: #fff; --night: #24102b;
+  --display: "Jaini", "Trebuchet MS", sans-serif;
+  --body: "Mukta", "Noto Sans", "Segoe UI", sans-serif;
+  --data: "Jersey 10", "Lucida Console", monospace;
+  --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' fill-opacity='.035' d='M0 2h3v1H0zM3 5h3v1H3zM5 0h1v3H5zM2 3h1v3H2z'/%3E%3Cpath fill='%23fff' fill-opacity='.035' d='M0 0h3v1H0zM3 3h3v1H3zM3 0h1v3H3zM0 3h1v3H0z'/%3E%3C/svg%3E");
+  --stitch-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23f7b51e' d='M1.5 1.5h3v3h-3zM7.5 1.5h3v3h-3zM4.5 4.5h3v3h-3zM1.5 7.5h3v3h-3zM7.5 7.5h3v3h-3z'/%3E%3C/svg%3E");
+  --stitch-plum: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23371a3f' d='M1.5 1.5h3v3h-3zM7.5 1.5h3v3h-3zM4.5 4.5h3v3h-3zM1.5 7.5h3v3h-3zM7.5 7.5h3v3h-3z'/%3E%3C/svg%3E");
+  --frame-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' shape-rendering='crispEdges'%3E%3Cpath fill='%23f7b51e' d='M1.5 1.5h3v3h-3zM7.5 1.5h3v3h-3zM4.5 4.5h3v3h-3zM1.5 7.5h3v3h-3zM7.5 7.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M13.5 1.5h3v3h-3zM19.5 1.5h3v3h-3zM16.5 4.5h3v3h-3zM13.5 7.5h3v3h-3zM19.5 7.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M25.5 1.5h3v3h-3zM31.5 1.5h3v3h-3zM28.5 4.5h3v3h-3zM25.5 7.5h3v3h-3zM31.5 7.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M1.5 13.5h3v3h-3zM7.5 13.5h3v3h-3zM4.5 16.5h3v3h-3zM1.5 19.5h3v3h-3zM7.5 19.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M25.5 13.5h3v3h-3zM31.5 13.5h3v3h-3zM28.5 16.5h3v3h-3zM25.5 19.5h3v3h-3zM31.5 19.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M1.5 25.5h3v3h-3zM7.5 25.5h3v3h-3zM4.5 28.5h3v3h-3zM1.5 31.5h3v3h-3zM7.5 31.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M13.5 25.5h3v3h-3zM19.5 25.5h3v3h-3zM16.5 28.5h3v3h-3zM13.5 31.5h3v3h-3zM19.5 31.5h3v3h-3z'/%3E%3Cpath fill='%23f7b51e' d='M25.5 25.5h3v3h-3zM31.5 25.5h3v3h-3zM28.5 28.5h3v3h-3zM25.5 31.5h3v3h-3zM31.5 31.5h3v3h-3z'/%3E%3C/svg%3E");
+  --frame-plum: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' shape-rendering='crispEdges'%3E%3Cpath fill='%23371a3f' d='M1.5 1.5h3v3h-3zM7.5 1.5h3v3h-3zM4.5 4.5h3v3h-3zM1.5 7.5h3v3h-3zM7.5 7.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M13.5 1.5h3v3h-3zM19.5 1.5h3v3h-3zM16.5 4.5h3v3h-3zM13.5 7.5h3v3h-3zM19.5 7.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M25.5 1.5h3v3h-3zM31.5 1.5h3v3h-3zM28.5 4.5h3v3h-3zM25.5 7.5h3v3h-3zM31.5 7.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M1.5 13.5h3v3h-3zM7.5 13.5h3v3h-3zM4.5 16.5h3v3h-3zM1.5 19.5h3v3h-3zM7.5 19.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M25.5 13.5h3v3h-3zM31.5 13.5h3v3h-3zM28.5 16.5h3v3h-3zM25.5 19.5h3v3h-3zM31.5 19.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M1.5 25.5h3v3h-3zM7.5 25.5h3v3h-3zM4.5 28.5h3v3h-3zM1.5 31.5h3v3h-3zM7.5 31.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M13.5 25.5h3v3h-3zM19.5 25.5h3v3h-3zM16.5 28.5h3v3h-3zM13.5 31.5h3v3h-3zM19.5 31.5h3v3h-3z'/%3E%3Cpath fill='%23371a3f' d='M25.5 25.5h3v3h-3zM31.5 25.5h3v3h-3zM28.5 28.5h3v3h-3zM25.5 31.5h3v3h-3zM31.5 31.5h3v3h-3z'/%3E%3C/svg%3E");
+  --frame-tape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' shape-rendering='crispEdges'%3E%3Cpath fill='%23371a3f' fill-rule='evenodd' d='M0 0h48v48H0zM16 16v16h16V16z'/%3E%3Cpath fill='%23f7b51e' d='M2 2h4v4h-4zM10 2h4v4h-4zM6 6h4v4h-4zM2 10h4v4h-4zM10 10h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M18 2h4v4h-4zM26 2h4v4h-4zM22 6h4v4h-4zM18 10h4v4h-4zM26 10h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M34 2h4v4h-4zM42 2h4v4h-4zM38 6h4v4h-4zM34 10h4v4h-4zM42 10h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M2 18h4v4h-4zM10 18h4v4h-4zM6 22h4v4h-4zM2 26h4v4h-4zM10 26h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M34 18h4v4h-4zM42 18h4v4h-4zM38 22h4v4h-4zM34 26h4v4h-4zM42 26h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M2 34h4v4h-4zM10 34h4v4h-4zM6 38h4v4h-4zM2 42h4v4h-4zM10 42h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M18 34h4v4h-4zM26 34h4v4h-4zM22 38h4v4h-4zM18 42h4v4h-4zM26 42h4v4h-4z'/%3E%3Cpath fill='%23f7b51e' d='M34 34h4v4h-4zM42 34h4v4h-4zM38 38h4v4h-4zM34 42h4v4h-4zM42 42h4v4h-4z'/%3E%3C/svg%3E");
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%23f7b51e' d='M2 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1z'/%3E%3C/svg%3E");
+  --sq: 5vw; --edge: 5vw; --t: 12px; --ease: cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 1800px) { :root { --t: 16px; } }
+@media (max-width: 700px) { :root { --sq: 12.5vw; } }
+
+@font-face { font-family: "Jaini"; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/rivenza/fonts/jaini-400.woff2") format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/rivenza/fonts/mukta-400.woff2") format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 600; font-style: normal; font-display: swap; src: url("/assets/rivenza/fonts/mukta-600.woff2") format("woff2"); }
+@font-face { font-family: "Jersey 10"; font-weight: 400; font-style: normal; font-display: swap; src: url("/assets/rivenza/fonts/jersey10-400.woff2") format("woff2"); }
+
+.rv-bar { background: var(--weave) var(--plum); color: var(--white); border-bottom: 2px solid var(--night); font-family: var(--body); position: relative; z-index: 30; }
+.rv-bar__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 40px; margin-inline: 5vw; }
+.rv-bar__logo { display: block; flex: none; line-height: 0; }
+.rv-bar__logo:hover { background: none; }
+.rv-bar__logo img { display: block; height: 32px; width: auto; }
+.rv-bar__nav { display: flex; gap: 1.6rem; font: 600 .9375rem/1 var(--body); white-space: nowrap; }
+.rv-bar__nav a { position: relative; display: block; padding: 12px 0; color: #ecdcf2; text-decoration: none; background: none; }
+.rv-bar__nav a:hover { color: var(--yellow); background: none; }
+.rv-bar__nav a[aria-current="page"] { color: var(--yellow); }
+.rv-bar__nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 6px; background: var(--stitch-yellow) 0 0 / 6px 6px repeat-x; }
+.rv-bar a:focus-visible, .rv-foot a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+/* One bar on every page, the same as the press kit's: 40px, 32px logo, the same links and the same phone step. */
+@media (max-width: 700px) {   /* a taller touch area; the bar and the current-page stitch stay where they were */
+  .rv-bar__nav a { padding-block: 15px; }
+  .rv-bar__nav a[aria-current="page"]::after { bottom: 5px; }
+}
+@media (max-width: 600px) {
+  .rv-bar__nav { gap: 1rem; }
+  .rv-bar__hide-s { display: none !important; }
+}
+
+.rv-foot { position: relative; background: var(--weave) var(--plum); color: #ecdcf2; padding: calc(var(--t) + 2.25rem) 0 3rem; font: 400 1rem/1.6 var(--body); }
+.rv-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--t); background: var(--stitch-yellow) 0 0 / var(--t) var(--t) repeat-x; }
+.rv-foot__in { margin-inline: var(--edge, 5vw); }
+.rv-foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-bottom: 1.5rem; }
+.rv-foot__row img { display: block; height: 38px; width: auto; }
+.rv-foot__nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; font-weight: 600; }
+.rv-foot__nav a { color: var(--white); text-decoration: none; background: none; }
+.rv-foot__nav a:hover { color: var(--yellow); text-decoration: underline; background: none; }
+.rv-foot p { margin: 0; max-width: 72ch; font-size: 1rem; }
